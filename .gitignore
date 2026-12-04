@@ -1,0 +1,17 @@
+# Local media & exported recordings (keep audio/video files out of git)
+*.m4a
+*.mp3
+*.mpeg
+*.mp4
+*.webm
+*.wav
+*.ogg
+*.opus
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.env
+node_modules/

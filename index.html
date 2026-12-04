@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payung Teduh — Untuk Perempuan Yang Sedang Di Pelukan | 9:16 3D Action Cam Live Lyric</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="studio-body">
+  <div id="appShell" class="app-shell">
+    <!-- Top Studio Control Bar -->
+    <header id="topHud" class="top-hud">
+      <div class="hud-group hud-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-file">untuk_perempuan.ts</span>
+        <span class="brand-artist">Payung Teduh • 6-Dir 3D Cam</span>
+      </div>
+
+      <div class="hud-group" role="group" aria-label="TikTok Cut">
+        <span class="group-label">Cut</span>
+        <button type="button" class="pill-btn active" data-cut="cut1" title="Gabungan Viral (Sedang Cantik-Cantiknya) + Populer (Lalu Mataku & Reff) (01:31)">Viral+Populer 1:31</button>
+        <button type="button" class="pill-btn" data-cut="cut2" title="Lalu Mataku + Reff: Di Malam Hari / Sedikit Cemas Banyak Rindunya (01:02)">Populer 1:02</button>
+        <button type="button" class="pill-btn" data-cut="cut3" title="Tak Terasa Gelap Pun Jatuh + Sedang Cantik-Cantiknya (00:27)">Viral 0:27</button>
+        <button type="button" class="pill-btn" data-cut="cut4" title="Double Reff Klimaks (01:10)">Klimaks 1:10</button>
+        <button type="button" class="pill-btn" data-cut="full" title="Full Song 05:42">Full 5:42</button>
+      </div>
+
+      <div class="hud-group" role="group" aria-label="Aspect Ratio">
+        <span class="group-label">Ratio</span>
+        <button type="button" class="pill-btn active" data-aspect="9:16">9:16</button>
+        <button type="button" class="pill-btn" data-aspect="16:9">16:9</button>
+        <button type="button" class="pill-btn" data-aspect="1:1">1:1</button>
+        <button type="button" class="pill-btn" data-aspect="full">Full</button>
+      </div>
+
+      <div class="hud-group" role="group" aria-label="View Style">
+        <span class="group-label">Mode</span>
+        <button type="button" class="pill-btn active" data-view="focus">Cinema Focus</button>
+        <button type="button" class="pill-btn" data-view="ide">IDE Script</button>
+        <button type="button" class="pill-btn" data-view="terminal">Terminal</button>
+      </div>
+
+      <div class="hud-group">
+        <label class="group-label" for="themeSelect">Neon</label>
+        <select id="themeSelect" class="hud-select">
+          <option value="auto">Auto Mood (Story Arc)</option>
+          <option value="cyan">Electric Cyan</option>
+          <option value="crimson">Crimson Coral</option>
+          <option value="amber">Neon Amber</option>
+          <option value="violet">Neon Violet</option>
+          <option value="emerald">Matrix Emerald</option>
+          <option value="magenta">Rose Magenta</option>
+        </select>
+
+        <label class="group-label" for="glowSlider">Glow</label>
+        <input id="glowSlider" class="hud-slider" type="range" min="0.6" max="2.0" step="0.1" value="1.35" />
+        <span id="glowVal" class="hud-mono-val">1.4x</span>
+      </div>
+
+      <div class="hud-group">
+        <button type="button" id="toggle3dCam" class="toggle-btn active" title="Toggle 3D Action Camera Motion">3D Action Cam</button>
+        <button type="button" id="toggleSyntax" class="toggle-btn active" title="Toggle coding syntax tokens">Syntax</button>
+        <button type="button" id="toggleGlitch" class="toggle-btn active" title="Toggle typing edge decode glitch">Glitch</button>
+        <button type="button" id="toggleLoop" class="toggle-btn" title="Loop active cut">Loop</button>
+      </div>
+
+      <div class="hud-group hud-actions">
+        <button type="button" id="btnLoadAudio" class="action-btn" title="Ganti audio lokal (MP3/WAV/MPEG)">Audio File</button>
+        <button type="button" id="btnSpotifyRef" class="action-btn" title="Open Spotify track reference player">Spotify</button>
+        <button type="button" id="btnLookupPanel" class="action-btn" title="Toggle Lyric Lookup panel">Lookup</button>
+        <button type="button" id="btnExportVideo" class="action-btn export-mp4-btn" title="Render &amp; simpan video MP4 9:16 untuk TikTok">⬇ Simpan MP4</button>
+        <button type="button" id="btnExportLrc" class="action-btn" title="Download timed .LRC file">.LRC</button>
+        <button type="button" id="btnCleanHud" class="action-btn" title="Hide controls for TikTok screen recording (H)">Clean HUD (H)</button>
+        <button type="button" id="btnFullscreen" class="action-btn" title="Toggle Fullscreen (F)">Fullscreen (F)</button>
+      </div>
+    </header>
+
+    <!-- Main Studio Workspace -->
+    <main id="studioWorkspace" class="studio-workspace">
+      <!-- Motion Stage Wrapper -->
+      <section id="stageWrapper" class="stage-wrapper">
+        <div id="stageFrame" class="stage-frame" data-aspect="9:16" data-view="focus">
+          <canvas id="bgCanvas" class="bg-canvas"></canvas>
+          <div class="scanlines" aria-hidden="true"></div>
+
+          <!-- 9:16 3D Action Cam Viewfinder HUD -->
+          <div class="cam-viewfinder" aria-hidden="true">
+            <span class="vf-corner vf-tl"></span>
+            <span class="vf-corner vf-tr"></span>
+            <span class="vf-corner vf-bl"></span>
+            <span class="vf-corner vf-br"></span>
+            <span id="vfRecBadge" class="vf-rec">
+              <span class="vf-rec-dot"></span>
+              <span>REC • 9:16 • 3D CAM</span>
+            </span>
+          </div>
+
+          <!-- Lyric Motion Viewport with 3D Action Rig -->
+          <div id="lyricViewport" class="lyric-viewport">
+            <div id="cam3dRig" class="cam-3d-rig">
+              <!-- Cinema Focus View -->
+              <div id="focusView" class="focus-view">
+                <div id="focusPrevSlot" class="focus-slot focus-prev" title="Click to jump to previous line"></div>
+                <div id="focusActiveSlot" class="focus-slot focus-active"></div>
+                <div id="focusNextSlot" class="focus-slot focus-next" title="Click to jump to next line"></div>
+              </div>
+            </div>
+
+            <!-- IDE Script / Terminal Scroll View -->
+            <div id="scriptView" class="script-view" hidden></div>
+          </div>
+
+          <!-- Floating Restore Pill in Clean HUD Mode -->
+          <button type="button" id="hudRestorePill" class="hud-restore-pill" title="Restore studio controls (H)">
+            HUD Hidden • Tekan <strong>H</strong> atau klik untuk tampilkan kontrol
+          </button>
+
+          <!-- Live Recording Status Pill -->
+          <div id="recOverlay" class="rec-overlay" hidden>
+            <span class="rec-overlay-dot"></span>
+            <span id="recOverlayText">Merekam MP4 9:16... 0%</span>
+            <button type="button" id="btnStopRecord" class="mini-btn">Stop &amp; Simpan</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collapsible Lyric Lookup Sidebar (hidden by default so 9:16 stage shines) -->
+      <aside id="lookupPanel" class="lookup-panel" hidden>
+        <div class="lookup-header">
+          <div class="lookup-title-row">
+            <span class="lookup-title">LYRIC LOOKUP</span>
+            <span class="lookup-hint">Klik baris -> 3D Glow</span>
+          </div>
+          <input id="lookupSearch" class="lookup-search" type="search" placeholder="Lookup lyric / jump..." autocomplete="off" />
+          <div id="sectionChips" class="section-chips"></div>
+        </div>
+        <div id="lookupList" class="lookup-list"></div>
+      </aside>
+
+      <!-- Collapsible Spotify Reference Drawer -->
+      <aside id="spotifyDrawer" class="spotify-drawer" hidden>
+        <div class="spotify-drawer-head">
+          <span class="spotify-drawer-title">Spotify Reference (0urpBLpcm6DOGzs86rcKd8)</span>
+          <button type="button" id="btnCloseSpotify" class="pill-btn">Tutup</button>
+        </div>
+        <iframe
+          class="spotify-iframe"
+          src="https://open.spotify.com/embed/track/0urpBLpcm6DOGzs86rcKd8?utm_source=generator&theme=0"
+          width="100%"
+          height="152"
+          frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="Spotify Reference Player"
+        ></iframe>
+        <p class="spotify-note">
+          Audio yang kamu kirim sudah terpasang otomatis. Gunakan <strong>Sync Offset (±0.1s)</strong> di bawah bila ingin menggeser timing sepersekian detik, atau klik <strong>Audio File</strong> untuk mengganti file audio lokal lain.
+        </p>
+      </aside>
+    </main>
+
+    <!-- Bottom Transport & Sync Bar -->
+    <footer id="bottomHud" class="bottom-hud">
+      <div class="transport-controls">
+        <button type="button" id="btnPlay" class="play-btn" title="Play / Pause (Space)">▶ Play</button>
+        <button type="button" id="btnRestart" class="pill-btn" title="Restart active cut (R)">↺ Cut</button>
+        <button type="button" id="btnSkipIntro" class="pill-btn" title="Jump to vocal start">Vocal</button>
+        <button type="button" id="btnPrevLine" class="pill-btn" title="Previous line lookup (Arrow Up)">↑ Prev</button>
+        <button type="button" id="btnNextLine" class="pill-btn" title="Next line lookup (Arrow Down)">↓ Next</button>
+      </div>
+
+      <div class="scrub-section">
+        <div id="scrubWrap" class="scrub-wrap" role="slider" aria-label="Track timeline" tabindex="0">
+          <div id="scrubTrack" class="scrub-track">
+            <div id="scrubTicks" class="scrub-ticks"></div>
+            <div id="scrubFill" class="scrub-fill"></div>
+            <div id="scrubThumb" class="scrub-thumb"></div>
+          </div>
+          <div id="scrubHoverTime" class="scrub-hover-time">00:00</div>
+        </div>
+        <div class="time-meta">
+          <span id="timeReadout" class="time-readout">00:00.00 / 01:31.10</span>
+          <span id="audioStatusBadge" class="audio-status-badge">Audio: audio_payung_viral_populer.m4a (Auto-Sync)</span>
+        </div>
+      </div>
+
+      <div class="sync-controls">
+        <div class="offset-group" title="Geser timing lirik agar pas dengan audio">
+          <span class="group-label">Sync</span>
+          <button type="button" id="btnOffsetM5" class="mini-btn">-0.5</button>
+          <button type="button" id="btnOffsetM1" class="mini-btn">-0.1</button>
+          <span id="offsetReadout" class="offset-readout" title="Klik untuk reset sync ke 0.0s" style="cursor:pointer">0.0s</span>
+          <button type="button" id="btnOffsetP1" class="mini-btn">+0.1</button>
+          <button type="button" id="btnOffsetP5" class="mini-btn">+0.5</button>
+          <button type="button" id="btnTapSync" class="mini-btn" title="Klik tepat saat vokal baris aktif mulai dinyanyikan agar timing otomatis pas!">🎯 Pas-in</button>
+        </div>
+
+        <div class="speed-group" role="group" aria-label="Playback Speed">
+          <button type="button" class="pill-btn" data-rate="0.75">0.75x</button>
+          <button type="button" class="pill-btn active" data-rate="1">1.0x</button>
+          <button type="button" class="pill-btn" data-rate="1.25">1.25x</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Export Video MP4 Modal -->
+    <div id="exportModal" class="export-modal-backdrop" hidden>
+      <div class="export-modal-card" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+        <div id="exportModalTitle" class="export-modal-title">Simpan Video MP4 (9:16 TikTok)</div>
+        <div id="exportModalInfo" class="export-modal-info">Cut: Viral+Populer 1:31 (01:31) • Resolusi: 720×1280</div>
+        <p class="export-modal-desc">
+          Browser membatasi pengambilan suara dari link file lokal otomatis (<em>file://</em>) saat merekam video. Klik <strong>Salin Path Audio</strong>, lalu paste (<code>Ctrl+V</code>) ke kotak <strong>File name:</strong> saat jendela pilihan file terbuka:
+        </p>
+        <div id="exportAudioPathHint" class="export-audio-path-box"></div>
+        <div class="export-modal-actions">
+          <button type="button" id="btnCopyAudioPath" class="export-btn-secondary">
+            📋 Salin Path Audio (Paste di kotak File name)
+          </button>
+          <button type="button" id="btnExportWithAudio" class="export-btn-primary">
+            Pilih Audio &amp; Simpan MP4 (Video + Suara)
+          </button>
+          <button type="button" id="btnExportVideoOnly" class="export-btn-secondary">
+            Simpan Video Langsung (Gabung Suara via GABUNG_AUDIO_KE_MP4.bat)
+          </button>
+          <button type="button" id="btnCloseExportModal" class="pill-btn">Batal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Export Complete / Guaranteed Download Modal -->
+    <div id="exportDoneModal" class="export-modal-backdrop" hidden>
+      <div class="export-modal-card" role="dialog" aria-modal="true" aria-labelledby="exportDoneTitle">
+        <div id="exportDoneTitle" class="export-modal-title">Video Siap Disimpan!</div>
+        <div id="exportDoneInfo" class="export-modal-info">Siap diunduh</div>
+        <video id="exportPreviewVideo" class="export-preview-video" controls playsinline muted></video>
+        <p class="export-modal-desc">
+          Jika browser menahan download otomatis, klik tombol hijau di bawah untuk menyimpan ke folder <strong>Downloads</strong>. Bila videonya belum bersuara atau berformat <code>.webm</code>, klik dua kali <strong>GABUNG_AUDIO_KE_MP4.bat</strong> di folder proyek.
+        </p>
+        <div class="export-modal-actions">
+          <a id="btnManualDownload" class="export-btn-primary export-link-btn" download="PayungTeduh_Untuk_Perempuan_cut1_9x16.mp4" href="#">
+            ⬇ Simpan File Video Sekarang
+          </a>
+          <button type="button" id="btnCloseDoneModal" class="pill-btn">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="audioInput" accept="audio/*" hidden />
+  <input type="file" id="exportAudioInput" accept="audio/*" hidden />
+  <audio id="audioPlayer" preload="auto"></audio>
+
+  <script src="lyrics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
